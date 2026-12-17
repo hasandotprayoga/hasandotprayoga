@@ -64,12 +64,6 @@ Peak memory 653–874 MiB vs 1.8–3.7 GiB for the browser-based tools. Blur-hea
 
 ---
 
-#### 🛡️ Android firewall: [NetSwitch](https://github.com/hasandotprayoga/netswitch)
-
-A per-app firewall for Android that needs **no root**: a local `VpnService` routes only the blocked apps into a TUN and drops their packets, so every other app stays online. The app itself requests **no INTERNET permission**, has no server and no accounts. Kotlin + Jetpack Compose, 22 unit tests, tested on real Android 16 devices.
-
----
-
 #### 📊 Go vs Rust, measured: [go-vs-rust-bench](https://github.com/hasandotprayoga/go-vs-rust-bench)
 
 The same CLI workloads and the same REST API written in both languages, with checksums and a 48-request contract check to prove they do the same work. Honest results, both ways: Rust is **4.9×** faster at sorting and up to **4×** at JSON-heavy endpoints with 2.4–7.1× lower p99 latency; Go wins allocation-heavy binary trees (**1.37×**) and serving static files (**2.9×**).
