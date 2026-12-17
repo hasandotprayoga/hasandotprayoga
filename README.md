@@ -13,7 +13,15 @@ Software engineer from Bandung, Indonesia. I build fast, dependency-light tools 
 
 #### Tech I work with
 
-Rust · Go · TypeScript · Vue / Nuxt · Tauri · Astro · Node.js · PHP / Laravel · SQLite / PostgreSQL
+| | |
+|---|---|
+| **Languages** | Rust · Go · TypeScript / JavaScript · Dart · Kotlin · PHP · Python |
+| **Frontend** | Vue 3 · Nuxt · React · Astro · Tailwind CSS · shadcn-vue / Reka UI · Vite |
+| **Mobile & desktop** | Flutter · Android (Kotlin) · Capacitor · Tauri 2 |
+| **Backend** | Go · Rust · Node.js (Express, Socket.IO) · Laravel / Lumen · REST & WebSocket / SSE |
+| **Data** | PostgreSQL · MySQL · SQLite (FTS5) · Drizzle ORM · Supabase · Sanity CMS |
+| **Infra & tooling** | Docker / Docker Compose · GitHub Actions · Cloudflare R2 · Firebase Cloud Messaging · Vitest · Playwright |
+| **ML & media** | ONNX (tract) · computer vision (face detection/verification) · Three.js · Remotion · FFmpeg |
 
 #### Find me
 
