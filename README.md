@@ -48,6 +48,34 @@ Also supports Threads (which yt-dlp doesn't), Facebook, Pinterest, Vidio and mor
 
 ---
 
+#### 🎬 Video rendering without a browser: [FluxFrame](https://github.com/hasandotprayoga/fluxframe)
+
+A motion-graphics renderer in Rust: declarative JSON scenes in, deterministic MP4/MOV/WebM out via Skia + FFmpeg. No Chrome, no DOM: layers, text shaping, masks, blur and blend effects, 3D camera, meshes and lights, audio with loudness normalization. 195 tests, including golden-frame tests.
+
+Median render time for 1080×1920 @ 60 fps (MacBook Air M2, same scenes in each tool):
+
+| Scene | Remotion | HyperFrames | FluxFrame |
+|---|---|---|---|
+| Rectangle, 5 s | 6.03 s | 4.95 s | **1.40 s** (3.5–4.3×) |
+| Photo + text, 30 s | 37.13 s | 28.51 s | **12.89 s** (2.2–2.9×) |
+| Batch of 20 videos | 80.09 s | 83.33 s | **25.78 s** (3.1–3.2×) |
+
+Peak memory 653–874 MiB vs 1.8–3.7 GiB for the browser-based tools. Blur-heavy scenes are the exception: GPU HyperFrames is faster there.
+
+---
+
+#### 🛡️ Android firewall: [NetSwitch](https://github.com/hasandotprayoga/netswitch)
+
+A per-app firewall for Android that needs **no root**: a local `VpnService` routes only the blocked apps into a TUN and drops their packets, so every other app stays online. The app itself requests **no INTERNET permission**, has no server and no accounts. Kotlin + Jetpack Compose, 22 unit tests, tested on real Android 16 devices.
+
+---
+
+#### 📊 Go vs Rust, measured: [go-vs-rust-bench](https://github.com/hasandotprayoga/go-vs-rust-bench)
+
+The same CLI workloads and the same REST API written in both languages, with checksums and a 48-request contract check to prove they do the same work. Honest results, both ways: Rust is **4.9×** faster at sorting and up to **4×** at JSON-heavy endpoints with 2.4–7.1× lower p99 latency; Go wins allocation-heavy binary trees (**1.37×**) and serving static files (**2.9×**).
+
+---
+
 #### 📝 Desktop app: [MaNotes](https://github.com/hasandotprayoga/manotes)
 
 A fast, private notes app for macOS built with Tauri 2 (Rust) + Vue 3: a Notion-style block editor, floating sticky notes, instant full-text search (SQLite FTS5), and private notes encrypted with **AES-256-GCM** and unlocked with **Touch ID**.
