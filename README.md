@@ -33,6 +33,22 @@ The release pipeline builds the C library for 6 platforms, tests the Go module o
 
 ---
 
+#### 🪪 KTP reader, offline: [ktp-core](https://github.com/hasandotprayoga/ktp-core)
+
+[![CI](https://github.com/hasandotprayoga/ktp-core/actions/workflows/ci.yml/badge.svg)](https://github.com/hasandotprayoga/ktp-core/actions/workflows/ci.yml)
+
+Reads Indonesian ID cards (KTP / e-KTP) from a photo in pure Rust: PaddleOCR models on tract, field extraction and NIK cross-checks. No OpenCV, no Python, no cloud API; the photo never leaves the machine. Use it as a Rust crate, a Go package, a C library, an HTTP server or a CLI.
+
+| Apple M2, CPU only | Python PoC | ktp-core |
+|---|---|---|
+| Time per card | ~0.57 s | **~0.37 s** |
+| Peak memory | ~790 MB | **~440 MB** |
+| Install size | 232 MB virtualenv | **36 MB binary** |
+
+Early (0.x): 68/68 fields on synthetic cards and 65/68 on four real ones.
+
+---
+
 #### ⚡ Video downloader: [rdlp](https://github.com/hasandotprayoga/rdlp)
 
 [![crates.io](https://img.shields.io/crates/v/rdlp.svg)](https://crates.io/crates/rdlp)
@@ -48,6 +64,22 @@ A Rust port of selected yt-dlp extractors with a parallel downloader, usable as 
 | YouTube (up to 4K/HDR) | 1.7 s | **0.75–1.3 s** |
 
 Also supports Threads (which yt-dlp doesn't), Facebook, Pinterest, Vidio and more. Install with `cargo install rdlp`, or grab a prebuilt binary for macOS, Linux (static) or Windows.
+
+---
+
+#### 💳 QRIS toolkit: [qriskit](https://github.com/hasandotprayoga/qriskit)
+
+[![crates.io](https://img.shields.io/crates/v/qriskit.svg)](https://crates.io/crates/qriskit)
+[![CI](https://github.com/hasandotprayoga/qriskit/actions/workflows/ci.yml/badge.svg)](https://github.com/hasandotprayoga/qriskit/actions/workflows/ci.yml)
+
+Read, validate, edit and draw QRIS codes (Indonesia's EMV merchant-presented QR). A Rust library and CLI, a Go package, and a dependency-free WebAssembly build for the browser and Node. Validation follows EMVCo MPM v1.1 rule by rule, with stable error codes and byte offsets. Converting a static sticker code into a dynamic code with an amount is tested against a real payment app.
+
+| vs the `qris` crate (0.1.1) | qris | qriskit |
+|---|---|---|
+| Parse + verify CRC | 6.3 µs | **0.17 µs** (36×) |
+| Static to dynamic | 9.2 µs | **0.42 µs** (22×) |
+| Country code kept after setting an amount | no | **yes** |
+| Truncated payload | panics | **error with byte offset** |
 
 ---
 
