@@ -1,6 +1,6 @@
 ### Hi, I'm Hasan 👋
 
-Software engineer from Bandung, Indonesia, shipping production software since 2018. I build fast, dependency-light tools in **Rust** and **Go**, expose them to other languages through **C FFI**, and build the products around them: web apps (**Vue / Nuxt**), mobile (**Flutter**, Android) and desktop (**Tauri**).
+Software engineer from Tasikmalaya, Indonesia, shipping production software since 2018. I build fast, dependency-light tools in **Rust** and **Go**, expose them to other languages through **C FFI**, and build the products around them: web apps (**Vue / Nuxt**), mobile (**Flutter**, Android) and desktop (**Tauri**).
 
 What I care about: measurable performance, small binaries and containers, and results I can prove with tests.
 
