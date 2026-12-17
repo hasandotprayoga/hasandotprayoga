@@ -1,17 +1,70 @@
 ### Hi, I'm Hasan 👋
 
-Software engineer from Bandung, Indonesia. I build fast, dependency-light tools in **Rust**, ship them to other languages through **Go** and **C FFI**, and make web and desktop apps with **Vue / Nuxt** and **Tauri**.
+Software engineer from Bandung, Indonesia, shipping production software since 2018. I build fast, dependency-light tools in **Rust** and **Go**, expose them to other languages through **C FFI**, and build the products around them: web apps (**Vue / Nuxt**), mobile (**Flutter**, Android) and desktop (**Tauri**).
 
-#### Featured projects
+What I care about: measurable performance, small binaries and containers, and results I can prove with tests.
 
-| Project | What it is | Stack |
+---
+
+#### 🧑‍💻 Face recognition without OpenCV: [face-core](https://github.com/hasandotprayoga/face-core) · [face-core-go](https://github.com/hasandotprayoga/face-core-go)
+
+[![crates.io](https://img.shields.io/crates/v/facecore.svg)](https://crates.io/crates/facecore)
+[![CI](https://github.com/hasandotprayoga/face-core/actions/workflows/ci.yml/badge.svg)](https://github.com/hasandotprayoga/face-core/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/hasandotprayoga/face-core-go/facecore.svg)](https://pkg.go.dev/github.com/hasandotprayoga/face-core-go/facecore)
+
+Face detection and 1:1 verification (YuNet + SFace) in pure Rust, replacing a Python + OpenCV service. One core, four ways to use it: a Rust crate, a prebuilt Go package, a C library for any language with FFI, and a CLI.
+
+**Parity with OpenCV 4.14**, measured stage by stage on 82 test files:
+
+- 82/82 identical error codes; face alignment **bit-exact**
+- **0 of 1,891** match/no-match decisions changed
+- Optional libjpeg-turbo decoding: bit-exact on 72/72 JPEG variants
+
+**vs the OpenCV (Python) service**, same hardware (Linux arm64, 2 vCPU, full HTTP stack):
+
+| | OpenCV (Python) | face-core |
 |---|---|---|
-| [**face-core**](https://github.com/hasandotprayoga/face-core) | Face detection and 1:1 face verification in pure Rust (YuNet + SFace on the `tract` ONNX runtime). No OpenCV, no Python. Matches OpenCV's results, usable from Rust, Go, any C FFI, or as a CLI. | Rust · ONNX · FFI |
-| [**face-core-go**](https://github.com/hasandotprayoga/face-core-go) | Prebuilt Go package for face-core: `go get` and verify faces in-process, no Rust toolchain needed. | Go · cgo |
-| [**rdlp**](https://github.com/hasandotprayoga/rdlp) | Fast, lightweight video downloader (CLI + library). Ports yt-dlp extractors for YouTube, TikTok, Instagram, Facebook, X, Threads and more, with a parallel downloader; often 2–3× faster to extract than yt-dlp. | Rust |
-| [**MaNotes**](https://github.com/hasandotprayoga/manotes) | A fast, private notes app for macOS: Notion-style block editor, floating sticky notes, full-text search, Touch ID-encrypted private notes. | Tauri 2 · Rust · Vue 3 · SQLite |
+| Compare 2 faces, p50 | 61 ms | **45 ms** (26% faster) |
+| Throughput | 16.6 req/s | **22.3 req/s** (+34%) |
+| Container image | 152 MB | **45 MB** (3.4× smaller) |
+| Cold start | 613 ms | **116 ms** (5× faster) |
 
-#### Tech I work with
+The release pipeline builds the C library for 6 platforms, tests the Go module on glibc, Alpine/musl (fully static) and macOS, then publishes it automatically.
+
+---
+
+#### ⚡ Video downloader: [rdlp](https://github.com/hasandotprayoga/rdlp)
+
+A Rust port of selected yt-dlp extractors with a parallel downloader, usable as a CLI or a library, and compatible with yt-dlp's options and JSON output. Metadata extraction (`-J`) vs yt-dlp:
+
+| Site | yt-dlp | rdlp |
+|---|---|---|
+| X / Twitter | 1.5 s | **0.5 s** (3×) |
+| Instagram | 2.1 s | **0.75 s** (2.8×) |
+| TikTok | 1.7 s | **0.8 s** (2.1×) |
+| YouTube (up to 4K/HDR) | 1.7 s | **0.75–1.3 s** |
+
+Also supports Threads (which yt-dlp doesn't), Facebook, Pinterest, Vidio and more. Prebuilt binaries for macOS, Linux (static) and Windows via GitHub Actions.
+
+---
+
+#### 📝 Desktop app: [MaNotes](https://github.com/hasandotprayoga/manotes)
+
+A fast, private notes app for macOS built with Tauri 2 (Rust) + Vue 3: a Notion-style block editor, floating sticky notes, instant full-text search (SQLite FTS5), and private notes encrypted with **AES-256-GCM** and unlocked with **Touch ID**.
+
+---
+
+#### 🏢 Beyond open source
+
+Most of my work lives in private repositories for clients and employers. I've built and shipped:
+
+- **Business systems**: order management (OMS), HR, point-of-sale and self-order apps, admin dashboards
+- **Payments**: payment gateway integrations, PPOB / bill-payment and e-wallet backends
+- **Messaging**: WhatsApp gateway (Go), push notifications (FCM, WebSocket / SSE)
+- **Mobile**: Flutter apps and SDKs, a no-root per-app firewall for Android (Kotlin, VpnService)
+- **Web**: landing-page builders, CMS-backed sites (Nuxt, Astro, Sanity), e-commerce storefronts
+
+#### 🧰 Tech I work with
 
 | | |
 |---|---|
@@ -21,8 +74,10 @@ Software engineer from Bandung, Indonesia. I build fast, dependency-light tools 
 | **Backend** | Go · Rust · Node.js (Express, Socket.IO) · Laravel / Lumen · REST & WebSocket / SSE |
 | **Data** | PostgreSQL · MySQL · SQLite (FTS5) · Drizzle ORM · Supabase · Sanity CMS |
 | **Infra & tooling** | Docker / Docker Compose · GitHub Actions · Cloudflare R2 · Firebase Cloud Messaging · Vitest · Playwright |
-| **ML & media** | ONNX (tract) · computer vision (face detection/verification) · Three.js · Remotion · FFmpeg |
+| **ML & media** | ONNX (tract) · computer vision · Three.js · Remotion · FFmpeg |
 
-#### Find me
+#### 📫 Find me
 
-[LinkedIn](https://linkedin.com/in/hasandotprayoga)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-hasandotprayoga-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/hasandotprayoga)
+
+<sub>All figures above come from the measurements documented in each project's README.</sub>
