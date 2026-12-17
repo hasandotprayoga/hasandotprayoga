@@ -70,6 +70,7 @@ Also supports Threads (which yt-dlp doesn't), Facebook, Pinterest, Vidio and mor
 #### 💳 QRIS toolkit: [qriskit](https://github.com/hasandotprayoga/qriskit)
 
 [![crates.io](https://img.shields.io/crates/v/qriskit.svg)](https://crates.io/crates/qriskit)
+[![npm](https://img.shields.io/npm/v/qriskit.svg)](https://www.npmjs.com/package/qriskit)
 [![CI](https://github.com/hasandotprayoga/qriskit/actions/workflows/ci.yml/badge.svg)](https://github.com/hasandotprayoga/qriskit/actions/workflows/ci.yml)
 
 Read, validate, edit and draw QRIS codes (Indonesia's EMV merchant-presented QR). A Rust library and CLI, a Go package, and a dependency-free WebAssembly build for the browser and Node. Validation follows EMVCo MPM v1.1 rule by rule, with stable error codes and byte offsets. Converting a static sticker code into a dynamic code with an amount is tested against a real payment app.
