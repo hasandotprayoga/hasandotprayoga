@@ -35,6 +35,9 @@ The release pipeline builds the C library for 6 platforms, tests the Go module o
 
 #### ⚡ Video downloader: [rdlp](https://github.com/hasandotprayoga/rdlp)
 
+[![crates.io](https://img.shields.io/crates/v/rdlp.svg)](https://crates.io/crates/rdlp)
+[![release](https://img.shields.io/github/v/release/hasandotprayoga/rdlp)](https://github.com/hasandotprayoga/rdlp/releases)
+
 A Rust port of selected yt-dlp extractors with a parallel downloader, usable as a CLI or a library, and compatible with yt-dlp's options and JSON output. Metadata extraction (`-J`) vs yt-dlp:
 
 | Site | yt-dlp | rdlp |
@@ -44,7 +47,7 @@ A Rust port of selected yt-dlp extractors with a parallel downloader, usable as 
 | TikTok | 1.7 s | **0.8 s** (2.1×) |
 | YouTube (up to 4K/HDR) | 1.7 s | **0.75–1.3 s** |
 
-Also supports Threads (which yt-dlp doesn't), Facebook, Pinterest, Vidio and more. Prebuilt binaries for macOS, Linux (static) and Windows via GitHub Actions.
+Also supports Threads (which yt-dlp doesn't), Facebook, Pinterest, Vidio and more. Install with `cargo install rdlp`, or grab a prebuilt binary for macOS, Linux (static) or Windows.
 
 ---
 
@@ -71,6 +74,8 @@ The same CLI workloads and the same REST API written in both languages, with che
 ---
 
 #### 📝 Desktop app: [MaNotes](https://github.com/hasandotprayoga/manotes)
+
+[![release](https://img.shields.io/github/v/release/hasandotprayoga/manotes)](https://github.com/hasandotprayoga/manotes/releases/latest)
 
 A fast, private notes app for macOS built with Tauri 2 (Rust) + Vue 3: a Notion-style block editor, floating sticky notes, instant full-text search (SQLite FTS5), and private notes encrypted with **AES-256-GCM** and unlocked with **Touch ID**.
 
